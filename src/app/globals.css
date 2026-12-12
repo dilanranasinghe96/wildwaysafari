@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+/* ─── Theme tokens ─────────────────────────────────────────── */
+@theme {
+  --color-*: initial; /* removes Tailwind's default palette on purpose */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-canopy: #0e2a24;
+  --color-canopy-deep: #081b17;
+  --color-ash: #9a9a90;
+  --color-clay: #b4532a;
+  --color-clay-deep: #8f3f1e; /* small text on light backgrounds (AA) */
+  --color-amber: #e8a33d;
+  --color-straw: #f3e9d2;
+  --color-straw-light: #faf5e8;
+  --color-mist: #bfd3c6;
+  --color-ink-soft: #44514b; /* body copy on straw (AA) */
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --hero-delay: 0.1s;
+  }
+  html.ww-preload {
+    --hero-delay: 1.5s;
+  }
+  html.ww-preload.ww-skip {
+    --hero-delay: 0s;
+  }
+  body {
+    background: var(--color-straw);
+    color: var(--color-canopy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--color-canopy);
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Soft film grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.45rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ─── Preloader (shown only when <html> has .ww-preload) ───── */
+.preloader {
+  display: none;
+}
+html.ww-preload .preloader {
+  display: grid;
+  animation: preloader-out 0.4s ease 1.5s forwards;
+}
+@keyframes preloader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.preloader-sun {
+  animation: sun-rise 1.5s ease-out both;
+}
+@keyframes sun-rise {
+  from {
+    transform: translateY(70px);
+    opacity: 0.3;
+  }
+}
+.preloader-jeep {
+  animation: jeep-drive 1.6s ease-in-out both;
+}
+@keyframes jeep-drive {
+  0% {
+    transform: translate(8px, 168px) rotate(-8deg);
+  }
+  33% {
+    transform: translate(92px, 146px) rotate(-4deg);
+  }
+  66% {
+    transform: translate(170px, 160px) rotate(8deg);
+  }
+  100% {
+    transform: translate(268px, 140px) rotate(-10deg);
+  }
+}
+
+/* ─── Hero scene ───────────────────────────────────────────── */
+.hero-word {
+  display: inline-block;
+  animation: word-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--hero-delay) + var(--i) * 110ms);
+}
+@keyframes word-up {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+}
+.hero-fade {
+  animation: fade-up 0.7s ease both;
+  animation-delay: calc(var(--hero-delay) + 450ms);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.scene {
+  --mx: 0;
+  --my: 0;
+  --sy: 0;
+}
+.scene-layer {
+  position: absolute;
+  inset: -32px;
+  transform: translate3d(
+    calc(var(--mx) * var(--depth, 0) * 1px),
+    calc((var(--my) * var(--depth, 0) * 0.4px) + (var(--sy) * var(--drift, 0) * 1px)),
+    0
+  );
+}
+.scene-layer > svg {
+  width: 100%;
+  height: 100%;
+}
+.scene[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+.sky-golden {
+  animation: golden 9s ease-in-out calc(var(--hero-delay)) both;
+}
+@keyframes golden {
+  from {
+    opacity: 0;
+  }
+}
+.sun-up {
+  animation: sun-up 4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--hero-delay)) both;
+}
+@keyframes sun-up {
+  from {
+    transform: translateY(90px);
+  }
+}
+.spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 80s linear infinite;
+}
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 4s ease-in-out infinite;
+}
+@keyframes ripple {
+  50% {
+    transform: scaleX(1.5) translateX(6px);
+    opacity: 0.25;
+  }
+}
+.walk {
+  animation: walk var(--dur, 60s) linear var(--wd, 0s) infinite;
+}
+@keyframes walk {
+  from {
+    transform: translateX(var(--from, 300px));
+  }
+  to {
+    transform: translateX(var(--to, 1100px));
+  }
+}
+.bob {
+  animation: bob 1.6s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+.leg {
+  transform-box: fill-box;
+  transform-origin: 50% 4px;
+  animation: step 1.6s ease-in-out infinite;
+}
+.leg-alt {
+  animation-delay: -0.8s;
+}
+@keyframes step {
+  0%,
+  100% {
+    transform: rotate(9deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+.dust {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--color-amber);
+  opacity: 0;
+  animation: drift var(--dur) ease-in-out var(--wd) infinite;
+}
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), -90px, 0);
+  }
+}
+
+/* ─── Marquee, pulse, accordion, dialog ────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid var(--color-amber);
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+details[open] > .accordion-body {
+  animation: fade-up 0.3s ease both;
+}
+dialog {
+  max-width: none;
+  max-height: none;
+}
+dialog::backdrop {
+  background: rgb(8 27 23 / 0.85);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* ─── 404 elephant ─────────────────────────────────────────── */
+.lost-elephant {
+  animation: wander 7s ease-in-out infinite alternate;
+}
+@keyframes wander {
+  from {
+    transform: translateX(10px);
+  }
+  to {
+    transform: translateX(170px);
+  }
+}
+
+/* ─── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .walk,
+  .lost-elephant {
+    animation: none !important;
+    transform: translateX(var(--rest, 0));
+  }
+  .dust,
+  .pulse-ring {
+    display: none;
+  }
+  .scene-layer {
+    transform: none;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

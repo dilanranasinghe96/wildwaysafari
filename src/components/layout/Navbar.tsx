@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import logo from "@/assets/logo.png";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { WhatsAppButton } from "@/components/ui/Button";
 import { navLinks, site } from "@/data/site";
@@ -43,9 +44,8 @@ export function Navbar() {
       )}
     >
       <nav aria-label="Main" className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 lg:px-8">
-        <Link href="/" className="flex min-h-11 items-center gap-2.5">
-          <Image src="/logo.png" alt="" width={44} height={44} priority />
-          <span className="font-display text-xl font-semibold">{site.name}</span>
+        <Link href="/" className="flex min-h-11 items-center" aria-label={site.name}>
+          <Image src={logo} alt="" width={44} height={44} priority />
         </Link>
         <ul className="hidden items-center gap-7 md:flex">
           {navLinks.map((link) => (

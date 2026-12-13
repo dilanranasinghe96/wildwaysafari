@@ -13,7 +13,7 @@ export function Reviews() {
       <Container>
         <SectionHeading
           title="What guests wrote"
-          intro={`Rated ${site.tripadvisor.rating.toFixed(1)} on TripAdvisor from ${site.tripadvisor.reviewCount} reviews.`}
+          intro={`Rated ${site.tripadvisor.rating.toFixed(1)} on TripAdvisor.`}
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {reviews.map((r, i) => (

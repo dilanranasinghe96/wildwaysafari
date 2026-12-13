@@ -8,7 +8,6 @@ import { FAQ } from "@/components/sections/FAQ";
 import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Packages } from "@/components/sections/Packages";
 import { ParksShowcase } from "@/components/sections/ParksShowcase";
 import { Reviews } from "@/components/sections/Reviews";
 import { TipsExpect } from "@/components/sections/TipsExpect";
@@ -21,7 +20,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Sri Lanka Elephant Safari from Dambulla | WildWay",
   description:
-    "Private and shared Dambulla jeep safaris to Minneriya, Kaudulla and Hurulu. See wild elephants near Sigiriya. Book on WhatsApp.",
+    "Private Dambulla jeep safaris to Minneriya, Kaudulla and Hurulu. See wild elephants near Sigiriya. Book on WhatsApp.",
   path: "/",
 });
 
@@ -36,7 +35,6 @@ export default function HomePage() {
         <FootprintTrail />
         <ParksShowcase />
         <FootprintTrail flip />
-        <Packages />
         <ComboTours />
         <HowItWorks />
         <FootprintTrail />

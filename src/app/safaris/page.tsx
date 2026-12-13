@@ -14,7 +14,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Elephant Jeep Safaris near Sigiriya | WildWay",
   description:
-    "Compare Minneriya, Kaudulla and Hurulu Eco Park jeep safaris from Dambulla and Sigiriya. Private or shared. Enquire on WhatsApp.",
+    "Compare Minneriya, Kaudulla and Hurulu Eco Park jeep safaris from Dambulla and Sigiriya. Private jeeps. Enquire on WhatsApp.",
   path: "/safaris",
 });
 

@@ -47,18 +47,8 @@ export interface GalleryItem {
   height: number;
 }
 
-export interface Package {
-  name: string;
-  summary: string;
-  price: string;
-  duration: string;
-  inclusions: string[];
-  featured?: boolean;
-}
-
 export interface Combo {
   name: string;
   summary: string;
   stops: string[];
-  price: string;
 }

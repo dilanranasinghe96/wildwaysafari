@@ -1,11 +1,11 @@
-import type { Combo, Package, SafariContent } from "@/types";
+import type { Combo, SafariContent } from "@/types";
 
 export const safaris: SafariContent[] = [
   {
     parkId: "minneriya",
     metaTitle: "Minneriya Safari | Elephant Jeep Tour",
     metaDescription:
-      "Book a Minneriya safari from Dambulla or Sigiriya. Private and shared jeep tours to see wild elephants by the lake. Enquire on WhatsApp.",
+      "Book a Minneriya safari from Dambulla or Sigiriya. Private jeep tours to see wild elephants by the lake. Enquire on WhatsApp.",
     h1: "Minneriya Safari: elephants on the lakeshore",
     intro:
       "Minneriya is the best known elephant park in this part of Sri Lanka. Our jeeps take you from your Sigiriya or Dambulla stay to the grasslands around the ancient Minneriya reservoir.",
@@ -46,7 +46,7 @@ export const safaris: SafariContent[] = [
     parkId: "kaudulla",
     metaTitle: "Kaudulla Safari | Jeep Tour from Dambulla",
     metaDescription:
-      "A Kaudulla safari with private or shared jeep from Dambulla and Sigiriya. Wild elephants, lake views and birdlife. Ask us on WhatsApp.",
+      "A Kaudulla safari with a private jeep from Dambulla and Sigiriya. Wild elephants, lake views and birdlife. Ask us on WhatsApp.",
     h1: "Kaudulla safari: lake, scrub and elephant herds",
     intro:
       "Kaudulla National Park surrounds another old irrigation reservoir north of Minneriya. It links the elephant ranges of the region and can be the better choice at certain times of year.",
@@ -128,49 +128,21 @@ export const safaris: SafariContent[] = [
 
 export const getSafari = (parkId: string) => safaris.find((s) => s.parkId === parkId);
 
-/** PLACEHOLDER: replace every [bracketed] value with your real offer before launch. */
-export const packages: Package[] = [
-  {
-    name: "Shared Jeep Safari",
-    summary: "Share the jeep and the excitement with other travellers.",
-    price: "[Price per person]",
-    duration: "[Duration]",
-    inclusions: ["Jeep and driver", "[Hotel pickup area]", "[Park tickets: included or extra]"],
-  },
-  {
-    name: "Private Jeep Safari",
-    summary: "The whole jeep for your couple, family or camera gear.",
-    price: "[Price per jeep]",
-    duration: "[Duration]",
-    inclusions: [
-      "Private jeep and driver",
-      "[Hotel pickup area]",
-      "[Park tickets: included or extra]",
-      "[Water or refreshments]",
-    ],
-    featured: true,
-  },
-  {
-    name: "Photographer's Safari",
-    summary: "More room and a pace that suits waiting for the shot.",
-    price: "[Price per jeep]",
-    duration: "[Duration]",
-    inclusions: ["Private jeep and driver", "[Extra time or options]", "[Park tickets]"],
-  },
-];
-
-/** PLACEHOLDER: confirm which combos you really run, and their prices. */
+/** PLACEHOLDER: confirm which combos you really run. */
 export const combos: Combo[] = [
   {
     name: "Sigiriya + Safari",
     summary: "Climb the rock fortress early, then head out to the elephants in the afternoon.",
     stops: ["Sigiriya Rock", "Lunch break", "Jeep safari"],
-    price: "[Price]",
   },
   {
     name: "Dambulla Cave Temple + Safari",
     summary: "Painted caves and Buddha statues first, open grassland afterwards.",
     stops: ["Dambulla Cave Temple", "Lunch break", "Jeep safari"],
-    price: "[Price]",
+  },
+  {
+    name: "Customize your day",
+    summary: "Tell us what you want to see and we will build a private day around your group.",
+    stops: ["Your must-see sights", "Lunch break", "Private jeep safari"],
   },
 ];

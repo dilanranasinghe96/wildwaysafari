@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import logo from "@/assets/logo.png";
 import { site } from "@/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -11,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#0e2a24",
     theme_color: "#0e2a24",
     icons: [
-      { src: "/logo.png", sizes: "512x512", type: "image/png" },
+      { src: logo.src, sizes: "512x512", type: "image/png" },
       { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   };

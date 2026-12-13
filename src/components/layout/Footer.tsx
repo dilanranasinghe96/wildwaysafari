@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+import logo from "@/assets/logo.png";
 import { WhatsAppButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionBackground } from "@/components/ui/SectionBackground";
@@ -16,9 +17,8 @@ export function Footer() {
       <SectionBackground name="night" tone="dark" />
       <Container className="grid gap-10 pt-12 pb-28 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Image src="/logo.png" alt={`${site.name} logo`} width={72} height={72} />
-          <p className="mt-3 font-display text-2xl text-straw">{site.tagline}</p>
-          <p className="mt-2 text-sm leading-relaxed">{site.description}</p>
+          <Image src={logo} alt={`${site.name} logo`} width={72} height={72} />
+          <p className="mt-3 text-sm leading-relaxed">{site.description}</p>
           <WhatsAppButton location="footer" className="mt-5" />
         </div>
         <nav aria-label="Safaris">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import logo from "@/assets/logo.png";
 import { site } from "@/data/site";
 import type { Faq, Park, SafariContent } from "@/types";
 
@@ -46,7 +47,7 @@ export function businessJsonLd() {
     slogan: site.tagline,
     description: site.description,
     url: site.url,
-    logo: absoluteUrl("/logo.png"),
+    logo: absoluteUrl(logo.src),
     image: absoluteUrl("/og/default-og.jpg"),
     telephone: site.contact.phoneE164,
     email: site.contact.email,

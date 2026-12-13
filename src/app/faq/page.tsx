@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Safari FAQ | Dambulla & Sigiriya",
   description:
-    "Answers about booking a Sigiriya elephant safari: which park, private or shared jeeps, pickup, what to bring and sightings.",
+    "Answers about booking a Sigiriya elephant safari: which park, private jeeps, pickup, what to bring and sightings.",
   path: "/faq",
 });
 

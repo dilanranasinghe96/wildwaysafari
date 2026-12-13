@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
+import logo from "@/assets/logo.png";
 import { Preloader } from "@/components/animations/Preloader";
 import { Analytics } from "@/components/layout/Analytics";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   icons: {
-    icon: [{ url: "/logo.png", sizes: "any" }],
+    icon: [{ url: logo.src, sizes: "any" }],
     apple: "/apple-touch-icon.png",
   },
   formatDetection: { telephone: false },

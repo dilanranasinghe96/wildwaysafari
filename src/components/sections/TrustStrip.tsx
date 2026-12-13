@@ -26,7 +26,7 @@ export function TrustStrip() {
                 <Star key={i} className="size-4 fill-current" />
               ))}
             </span>
-            <span className="block text-sm font-bold">TripAdvisor, {t.reviewCount} reviews</span>
+            <span className="block text-sm font-bold">TripAdvisor</span>
             <span className="block text-xs text-mist">
               #{t.rank} of {t.rankTotal} {t.category} ({t.checked})
             </span>
@@ -38,7 +38,7 @@ export function TrustStrip() {
           </span>
           elephant parks
           <span className="hidden text-ash sm:inline">|</span>
-          <span className="hidden sm:inline">Private or shared jeeps</span>
+          <span className="hidden sm:inline">Private jeep safaris</span>
         </p>
         <WhatsAppButton topic="availability for my dates" location="trust-strip">
           Check my date

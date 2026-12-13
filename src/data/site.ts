@@ -6,7 +6,7 @@ export const site = {
   name: "WildWay Safari",
   tagline: "Discover the Wild.",
   description:
-    "Private and shared jeep safaris from Dambulla to see wild Asian elephants at Minneriya, Kaudulla and Hurulu Eco Park.",
+    "Private jeep safaris from Dambulla to see wild Asian elephants at Minneriya, Kaudulla and Hurulu Eco Park.",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

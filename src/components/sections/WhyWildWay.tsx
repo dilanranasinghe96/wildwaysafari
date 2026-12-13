@@ -12,8 +12,8 @@ const reasons = [
   },
   {
     icon: Users,
-    title: "Private or shared",
-    body: "Take the whole jeep for your family, or share one and meet other travellers.",
+    title: "Private jeep, every time",
+    body: "Every booking gets the whole jeep for your group, with the pace and stops up to you.",
   },
   {
     icon: Camera,
@@ -34,7 +34,7 @@ export function WhyWildWay() {
       <Container>
         <SectionHeading
           title="A safari planned around the elephants"
-          intro="We run Dambulla jeep safaris for travellers who want a Sri Lanka elephant safari without the guesswork: a private jeep or a shared one, from your Dambulla or Sigiriya stay."
+          intro="We run Dambulla jeep safaris for travellers who want a Sri Lanka elephant safari without the guesswork: a private jeep from your Dambulla or Sigiriya stay."
         />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2">
           {reasons.map(({ icon: Icon, title, body }, i) => (

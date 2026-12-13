@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect } from "react";
+import logo from "@/assets/logo.png";
 
 const finish = () => document.documentElement.classList.remove("ww-preload", "ww-skip");
 
@@ -14,7 +15,7 @@ export function Preloader() {
   return (
     <div className="preloader fixed inset-0 z-[100] place-items-center bg-canopy-deep">
       <div className="flex flex-col items-center gap-4" aria-hidden>
-        <Image src="/logo.png" alt="" width={72} height={72} />
+        <Image src={logo} alt="" width={72} height={72} />
         <svg viewBox="0 0 320 200" className="w-72 overflow-hidden">
           <defs>
             <clipPath id="pre-horizon">
@@ -40,7 +41,6 @@ export function Preloader() {
             </g>
           </g>
         </svg>
-        <p className="font-display text-2xl text-straw">Discover the Wild.</p>
       </div>
       <button
         type="button"

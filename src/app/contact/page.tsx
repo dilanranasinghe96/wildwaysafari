@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Contact WildWay Safari | Book a Jeep",
   description:
-    "Contact WildWay Safari in Dambulla on WhatsApp +94 72 250 1357 or by email to book a private or shared elephant jeep safari.",
+    "Contact WildWay Safari in Dambulla on WhatsApp +94 72 250 1357 or by email to book a private elephant jeep safari.",
   path: "/contact",
 });
 

@@ -12,9 +12,9 @@ export function ComboTours() {
         <SectionHeading
           dark
           title="Make a day of it"
-          intro="Pair your elephant safari with Sigiriya or the Dambulla cave temple."
+          intro="Pair your elephant safari with Sigiriya or the Dambulla cave temple, or tell us your own plan."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {combos.map((c, i) => (
             <Reveal key={c.name} delay={i * 0.12}>
               <article className="flex h-full flex-col rounded-2xl border border-straw/20 bg-canopy-deep/75 p-7 shadow-xl backdrop-blur-md">
@@ -31,8 +31,7 @@ export function ComboTours() {
                     </li>
                   ))}
                 </ol>
-                <p className="mt-auto mb-4 font-display text-xl text-amber">{c.price}</p>
-                <WhatsAppButton topic={`${c.name} combo tour`} location="combos" />
+                <WhatsAppButton topic={`${c.name} combo tour`} location="combos" className="mt-auto" />
               </article>
             </Reveal>
           ))}

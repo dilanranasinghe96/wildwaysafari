@@ -17,9 +17,9 @@ export const faqs: Faq[] = [
       "No. These are wild animals in open habitat. We can improve your chances with park choice and timing, but we will never promise a sighting.",
   },
   {
-    question: "What is the difference between private and shared safaris?",
+    question: "Are the safaris private?",
     answer:
-      "A private safari gives your group the whole jeep and more say over stops. A shared safari puts you in a jeep with other travellers.",
+      "Yes. Every booking is a private safari, so the whole jeep is yours and the pace and stops are up to your group.",
   },
   {
     question: "Do you pick up from hotels in Sigiriya and Dambulla?",

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }],
+    icon: [{ url: "/logo.png", sizes: "any" }],
     apple: "/apple-touch-icon.png",
   },
   formatDetection: { telephone: false },

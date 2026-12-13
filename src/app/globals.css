@@ -180,20 +180,12 @@ html.ww-preload .preloader {
 .scene[data-paused="true"] * {
   animation-play-state: paused !important;
 }
-.sky-golden {
-  animation: golden 9s ease-in-out calc(var(--hero-delay)) both;
+.sky-dawn {
+  animation: dawn 6s ease-out var(--hero-delay) both;
 }
-@keyframes golden {
+@keyframes dawn {
   from {
-    opacity: 0;
-  }
-}
-.sun-up {
-  animation: sun-up 4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--hero-delay)) both;
-}
-@keyframes sun-up {
-  from {
-    transform: translateY(90px);
+    opacity: 0.55;
   }
 }
 .spin-slow {

@@ -6,6 +6,7 @@ import { CTABanner } from "@/components/sections/CTABanner";
 import { PageHero } from "@/components/sections/PageHero";
 import { WhatsAppButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -23,11 +24,14 @@ export default function AboutPage() {
         title="A Dambulla safari team"
         intro="We take travellers out to see wild Asian elephants, and help them pick the right park for the day."
         crumbs={[{ name: "About" }]}
+        image="sunsetJeep"
       >
         <WhatsAppButton topic="learning about your safaris" location="about-hero" />
       </PageHero>
+      <div className="relative isolate">
+      <SectionBackground name="morning" tone="light" />
       <Container className="grid items-center gap-10 py-14 md:grid-cols-2">
-        <Reveal>
+        <Reveal className="rounded-2xl bg-straw-light/90 p-6 shadow-lg shadow-canopy/10 backdrop-blur-sm sm:p-8">
           <h2 className="text-3xl font-semibold">How we like to run a safari</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
             Good elephant watching is patient. We aim to give animals room, keep the noise down and let
@@ -54,6 +58,7 @@ export default function AboutPage() {
           />
         </Reveal>
       </Container>
+      </div>
       <CTABanner topic="a safari (I read your About page)" />
     </>
   );

@@ -1,3 +1,4 @@
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/animations/TextReveal";
 import { WhatsAppButton } from "@/components/ui/Button";
@@ -7,7 +8,8 @@ import { cn } from "@/lib/utils";
 
 export function Packages() {
   return (
-    <section id="packages" className="py-16 sm:py-24">
+    <section id="packages" className="relative isolate py-16 sm:py-24">
+      <SectionBackground name="savanna" tone="light" />
       <Container>
         <SectionHeading
           title="Choose your jeep"
@@ -19,10 +21,10 @@ export function Packages() {
               <Reveal delay={i * 0.1} className="h-full">
                 <article
                   className={cn(
-                    "flex h-full flex-col rounded-2xl border p-7",
+                    "flex h-full flex-col rounded-2xl border p-7 shadow-xl shadow-canopy/15",
                     p.featured
-                      ? "border-canopy bg-canopy text-straw"
-                      : "border-canopy/15 bg-straw-light",
+                      ? "border-canopy bg-canopy/95 text-straw"
+                      : "border-white/60 bg-straw-light/90 backdrop-blur-sm",
                   )}
                 >
                   <h3 className="text-2xl font-semibold">{p.name}</h3>

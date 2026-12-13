@@ -1,23 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { DustParticles } from "@/components/animations/DustParticles";
+import { backgrounds } from "@/data/backgrounds";
 
 const layer = (depth: number, drift: number) =>
   ({ "--depth": depth, "--drift": drift }) as React.CSSProperties;
 
 const frame = { viewBox: "0 0 1440 900", preserveAspectRatio: "xMidYMax slice" } as const;
-
-function Acacia({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-4 0 0-42-30-70h8L2-50 6-82h6L9-48 34-68h8L10-36 6 0Z" />
-      <ellipse cx="-24" cy="-76" rx="40" ry="10" />
-      <ellipse cx="14" cy="-88" rx="58" ry="13" />
-      <ellipse cx="46" cy="-70" rx="30" ry="8" />
-    </g>
-  );
-}
 
 function Elephant({ scale = 1 }: { scale?: number }) {
   return (
@@ -81,64 +72,45 @@ export function ParallaxScene() {
 
   return (
     <div ref={ref} aria-hidden className="scene absolute inset-0 overflow-hidden">
-      {/* Sky: sunrise, cross-fading to golden hour */}
-      <div className="absolute inset-0 bg-linear-to-b from-canopy-deep via-canopy via-45% to-clay to-90%" />
-      <div className="sky-golden absolute inset-0 bg-linear-to-b from-canopy-deep from-10% via-canopy via-40% via-60% to-amber to-85%" />
+      {/* Painted sky, hills and lake */}
+      <div className="scene-layer" style={layer(10, 0.3)}>
+        <Image
+          src={backgrounds.hero}
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 768px) 260vw, 105vw"
+          className="object-cover object-bottom"
+        />
+      </div>
+      {/* Sunrise: a cool shade that lifts to golden hour */}
+      <div className="sky-dawn absolute inset-0 bg-canopy-deep opacity-0" />
+      {/* Keeps the headline readable */}
+      <div className="absolute inset-x-0 top-0 h-4/5 bg-linear-to-b from-canopy-deep/90 via-canopy-deep/70 via-60% to-transparent" />
 
-      <div className="scene-layer" style={layer(6, 0.35)}>
+      {/* Sun rays */}
+      <div className="scene-layer" style={layer(10, 0.3)}>
         <svg {...frame}>
-          <g className="sun-up">
-            <g transform="translate(845 600)">
-              <g className="spin-slow fill-amber" opacity=".2">
-                {Array.from({ length: 18 }, (_, i) => (
-                  <path key={i} d="M-9 0 0-330 9 0Z" transform={`rotate(${i * 20})`} />
-                ))}
-                <circle r="330" fill="none" />
-              </g>
-              <circle r="92" className="fill-amber" opacity=".35" />
-              <circle r="68" className="fill-straw" />
+          <g transform="translate(845 576)">
+            <g className="spin-slow fill-amber" opacity=".13">
+              {Array.from({ length: 18 }, (_, i) => (
+                <path key={i} d="M-9 0 0-330 9 0Z" transform={`rotate(${i * 20})`} />
+              ))}
+              <circle r="330" fill="none" />
             </g>
           </g>
-        </svg>
-      </div>
-
-      <div className="scene-layer" style={layer(12, 0.25)}>
-        <svg {...frame}>
-          <path
-            d="M0 640C130 600 220 560 340 590s190 60 320 30 170-80 300-50 180 50 270 20 140-30 210-10V900H0Z"
-            className="fill-clay-deep"
-          />
-        </svg>
-      </div>
-
-      <div className="scene-layer text-canopy" style={layer(20, 0.16)}>
-        <svg {...frame} fill="currentColor">
-          <path d="M0 690c150-60 270-20 420-10s230-45 380-30 250 60 390 30 170-40 250-20V900H0Z" />
-          <Acacia x={560} y={668} s={0.8} />
-          <Acacia x={1190} y={676} s={1.05} />
-          <Acacia x={180} y={655} s={0.95} />
-        </svg>
-      </div>
-
-      {/* Lake */}
-      <div className="scene-layer" style={layer(26, 0.1)}>
-        <svg {...frame}>
-          <path d="M0 742c240-22 480-6 720-12s480-18 720 6v164H0Z" className="fill-mist" opacity=".55" />
-          {Array.from({ length: 26 }, (_, i) => (
+          {Array.from({ length: 12 }, (_, i) => (
             <rect
               key={i}
-              x={(i * 173) % 1400}
-              y={756 + ((i * 23) % 70)}
-              width={30 + ((i * 17) % 50)}
+              x={790 + ((i * 47) % 110)}
+              y={690 + ((i * 19) % 110)}
+              width={16 + ((i * 13) % 34)}
               height="2.5"
               rx="1"
               className="ripple fill-straw-light"
-              opacity=".7"
               style={{ animationDelay: `${(i % 8) * -0.5}s` }}
             />
           ))}
-          <ellipse cx="845" cy="775" rx="55" ry="6" className="ripple fill-amber" />
-          <ellipse cx="845" cy="795" rx="34" ry="4" className="ripple fill-amber" />
         </svg>
       </div>
 
@@ -166,8 +138,6 @@ export function ParallaxScene() {
             const h = 18 + ((i * 41) % 34);
             return <path key={i} d={`M${x} 860q4-${h / 2} -3-${h}q12 ${h / 2} 11 ${h}Z`} />;
           })}
-          <Acacia x={40} y={850} s={1.7} />
-          <Acacia x={1390} y={840} s={1.9} />
         </svg>
       </div>
 

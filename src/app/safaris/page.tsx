@@ -26,6 +26,7 @@ export default function SafarisPage() {
         title="Jeep safaris to see wild elephants"
         intro="Three parks within reach of Dambulla and Sigiriya. Compare them here, then let us recommend one for your date."
         crumbs={[{ name: "Safaris" }]}
+        image="lake"
       >
         <WhatsAppButton topic="comparing the three parks" location="safaris-hero" />
       </PageHero>

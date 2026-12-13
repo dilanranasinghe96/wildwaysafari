@@ -1,3 +1,4 @@
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import { Camera, Compass, MessageCircle, Users } from "lucide-react";
 import { Reveal } from "@/components/animations/TextReveal";
 import { WhatsAppButton } from "@/components/ui/Button";
@@ -28,16 +29,17 @@ const reasons = [
 
 export function WhyWildWay() {
   return (
-    <section id="why" className="py-16 sm:py-24">
+    <section id="why" className="relative isolate py-16 sm:py-24">
+      <SectionBackground name="morning" tone="light" />
       <Container>
         <SectionHeading
           title="A safari planned around the elephants"
           intro="We run Dambulla jeep safaris for travellers who want a Sri Lanka elephant safari without the guesswork: a private jeep or a shared one, from your Dambulla or Sigiriya stay."
         />
-        <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2">
           {reasons.map(({ icon: Icon, title, body }, i) => (
             <li key={title}>
-              <Reveal delay={(i % 2) * 0.12} className="flex gap-4 border-t border-canopy/20 pt-6">
+              <Reveal delay={(i % 2) * 0.12} className="flex h-full gap-4 rounded-2xl border border-white/60 bg-straw-light/85 p-6 shadow-lg shadow-canopy/10 backdrop-blur-sm">
                 <Icon aria-hidden className="size-8 shrink-0 text-clay" strokeWidth={1.5} />
                 <div>
                   <h3 className="text-xl font-semibold">{title}</h3>

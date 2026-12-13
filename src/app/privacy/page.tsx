@@ -39,7 +39,7 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Privacy", path: "/privacy" }])} />
-      <PageHero title="Privacy policy" intro="A plain summary of what happens to your information." crumbs={[{ name: "Privacy" }]} />
+      <PageHero title="Privacy policy" intro="A plain summary of what happens to your information." crumbs={[{ name: "Privacy" }]} image="night" />
       <Container className="max-w-3xl space-y-8 py-12">
         {sections.map((s) => (
           <section key={s.heading}>

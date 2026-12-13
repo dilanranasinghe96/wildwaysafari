@@ -31,11 +31,11 @@ export function SectionHeading({
         text={title}
         className={cn(
           "text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl",
-          dark ? "text-straw" : "text-canopy",
+          dark ? "text-straw text-shadow-lg" : "text-canopy",
         )}
       />
       {intro && (
-        <p className={cn("mt-4 text-lg leading-relaxed", dark ? "text-mist" : "text-ink-soft")}>
+        <p className={cn("mt-4 text-lg leading-relaxed", dark ? "text-straw-light text-shadow-lg" : "text-canopy")}>
           {intro}
         </p>
       )}

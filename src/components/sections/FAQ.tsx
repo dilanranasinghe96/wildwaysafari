@@ -1,3 +1,4 @@
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import Link from "next/link";
 import { Accordion } from "@/components/ui/Accordion";
 import { WhatsAppButton } from "@/components/ui/Button";
@@ -16,7 +17,8 @@ export function FAQ({
   moreLink?: boolean;
 }) {
   return (
-    <section id="faqs" className="py-16 sm:py-24">
+    <section id="faqs" className="relative isolate py-16 sm:py-24">
+      <SectionBackground name="savanna" tone="light" />
       <Container className="max-w-3xl">
         <SectionHeading title={title} />
         <div className="mt-8">

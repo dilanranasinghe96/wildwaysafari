@@ -1,3 +1,4 @@
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import { Reveal } from "@/components/animations/TextReveal";
 import { WhatsAppButton } from "@/components/ui/Button";
 import { Container, SectionHeading } from "@/components/ui/Container";
@@ -5,7 +6,8 @@ import { combos } from "@/data/safaris";
 
 export function ComboTours() {
   return (
-    <section id="combos" className="bg-canopy py-16 text-straw sm:py-24">
+    <section id="combos" className="relative isolate py-16 text-straw sm:py-24">
+      <SectionBackground name="sigiriya" tone="dark" />
       <Container>
         <SectionHeading
           dark
@@ -15,7 +17,7 @@ export function ComboTours() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {combos.map((c, i) => (
             <Reveal key={c.name} delay={i * 0.12}>
-              <article className="flex h-full flex-col rounded-2xl border border-straw/20 bg-canopy-deep p-7">
+              <article className="flex h-full flex-col rounded-2xl border border-straw/20 bg-canopy-deep/75 p-7 shadow-xl backdrop-blur-md">
                 <h3 className="text-2xl font-semibold">{c.name}</h3>
                 <p className="mt-2 text-mist">{c.summary}</p>
                 <ol className="my-6 space-y-0">

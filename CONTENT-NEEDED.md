@@ -38,7 +38,7 @@
 | `images/gallery/birds.jpg` | Water birds (upright) |
 | `images/gallery/track.jpg` | Jeep on a dirt track (landscape) |
 | `images/gallery/sigiriya.jpg` | Sigiriya (landscape) |
-| `images/hero/hero.jpg` | Optional wide hero photo |
+| `images/backgrounds/*.jpg` | Optional: wide scenic photos to replace the background artwork |
 
 Use only photos you took or have permission to use.
 

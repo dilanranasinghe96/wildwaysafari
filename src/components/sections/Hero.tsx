@@ -39,7 +39,7 @@ export function Hero() {
           </div>
         </div>
       </Container>
-      <SectionDivider variant="grass" className="absolute inset-x-0 -bottom-px z-10 text-straw" />
+      <SectionDivider variant="grass" className="absolute inset-x-0 -bottom-px z-10 text-canopy-deep" />
     </section>
   );
 }

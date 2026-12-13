@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 /** A short line of elephant footprints that "walk" in as the visitor reaches a section. */
 export function FootprintTrail({ flip = false, className }: { flip?: boolean; className?: string }) {
   return (
-    <div aria-hidden className={cn("flex justify-center gap-5 py-4 sm:gap-9", className)}>
+    <div aria-hidden className={cn("relative z-10 flex h-0 items-center justify-center gap-5 sm:gap-9", className)}>
       {[0, 1, 2, 3, 4].map((i) => (
         <m.svg
           key={i}

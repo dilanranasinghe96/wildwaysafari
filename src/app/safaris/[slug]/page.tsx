@@ -14,7 +14,9 @@ import { ButtonLink, WhatsAppButton } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import { SeasonBar } from "@/components/ui/SeasonBar";
+import { parkBackgrounds } from "@/data/backgrounds";
 import { getParkBySlug, parks } from "@/data/parks";
 import { getSafari } from "@/data/safaris";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, tripJsonLd } from "@/lib/seo";
@@ -59,6 +61,7 @@ export default async function SafariPage({ params }: Props) {
         ]}
       />
       <PageHero
+        image={parkBackgrounds[park.id]}
         title={safari.h1}
         intro={safari.intro}
         crumbs={[{ name: "Safaris", href: "/safaris" }, { name: park.shortName }]}
@@ -69,6 +72,8 @@ export default async function SafariPage({ params }: Props) {
         </ButtonLink>
       </PageHero>
 
+      <div className="relative isolate">
+      <SectionBackground name="savanna" tone="light" />
       <Container className="grid gap-10 py-12 lg:grid-cols-[3fr_2fr]">
         <div className="space-y-10">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
@@ -82,7 +87,7 @@ export default async function SafariPage({ params }: Props) {
             />
           </div>
           {safari.sections.map((s) => (
-            <Reveal key={s.heading}>
+            <Reveal key={s.heading} className="rounded-2xl bg-straw-light/90 p-6 backdrop-blur-sm">
               <h2 className="text-3xl font-semibold">{s.heading}</h2>
               <p className="mt-3 text-lg leading-relaxed text-ink-soft">{s.body}</p>
             </Reveal>
@@ -128,6 +133,7 @@ export default async function SafariPage({ params }: Props) {
           </Card>
         </aside>
       </Container>
+      </div>
 
       <FootprintTrail />
       <FAQ items={safari.faqs} title={`${park.shortName} safari questions`} topic={`a question about ${topic}`} moreLink />

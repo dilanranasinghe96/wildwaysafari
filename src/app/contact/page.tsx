@@ -21,6 +21,7 @@ export default function ContactPage() {
         title="Talk to us"
         intro={`WhatsApp ${site.contact.phoneDisplay} or email ${site.contact.email}. We are based in ${site.location.city}, ${site.location.country}.`}
         crumbs={[{ name: "Contact" }]}
+        image="morning"
       >
         <WhatsAppButton topic="contacting you" location="contact-hero" />
         <EmailLink href={mailtoUrl("Safari enquiry")} location="contact-hero" variant="outlineLight" />

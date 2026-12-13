@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -87,8 +88,9 @@ export function ParksShowcase() {
       id="parks"
       ref={section}
       aria-label="Safari parks"
-      className="flex flex-col justify-center overflow-hidden bg-mist py-16 lg:min-h-svh lg:py-10"
+      className="flex flex-col justify-center relative isolate overflow-hidden py-16 lg:min-h-svh lg:py-10"
     >
+      <SectionBackground name="lake" tone="light" />
       <div
         ref={track}
         className="flex snap-x snap-mandatory scroll-px-6 items-stretch gap-5 overflow-x-auto px-6 py-2 lg:snap-none lg:gap-8 lg:px-24"

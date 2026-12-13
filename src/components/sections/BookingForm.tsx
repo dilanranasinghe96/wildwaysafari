@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import { useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -81,7 +82,8 @@ export function BookingForm({ defaultPark = "" }: { defaultPark?: string }) {
   });
 
   return (
-    <section id="book" className="bg-canopy py-16 sm:py-24">
+    <section id="book" className="relative isolate py-16 sm:py-24">
+      <SectionBackground name="night" tone="dark" />
       <Container className="grid gap-10 lg:grid-cols-[2fr_3fr]">
         <div>
           <SectionHeading
@@ -93,7 +95,7 @@ export function BookingForm({ defaultPark = "" }: { defaultPark?: string }) {
         <form
           noValidate
           onSubmit={handleSubmit(sendWhatsApp)}
-          className="grid gap-5 rounded-2xl bg-straw-light p-5 text-canopy sm:grid-cols-2 sm:p-8"
+          className="grid gap-5 rounded-2xl bg-straw-light/95 p-5 text-canopy shadow-2xl sm:grid-cols-2 sm:p-8"
         >
           <Field id="name" label="Name" error={errors.name?.message}>
             <input className={fieldClass} autoComplete="name" {...register("name")} {...a11y("name")} />

@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { SectionDivider } from "@/components/animations/SectionDivider";
 import { WhatsAppButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { SectionBackground } from "@/components/ui/SectionBackground";
 import { parks } from "@/data/parks";
 import { navLinks, site } from "@/data/site";
 import { mailtoUrl } from "@/lib/mailto";
@@ -12,10 +12,8 @@ const link = "link-underline inline-flex min-h-11 items-center";
 
 export function Footer() {
   return (
-    <footer className="bg-canopy-deep text-mist">
-      <div className="bg-straw">
-        <SectionDivider variant="acacia" className="text-canopy-deep" />
-      </div>
+    <footer className="relative isolate bg-canopy-deep text-mist">
+      <SectionBackground name="night" tone="dark" />
       <Container className="grid gap-10 pt-12 pb-28 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Image src="/logo.png" alt={`${site.name} logo`} width={72} height={72} />

@@ -21,6 +21,7 @@ export default function FaqPage() {
         title="Safari questions, answered"
         intro="The things travellers usually ask before their first elephant safari."
         crumbs={[{ name: "FAQ" }]}
+        image="forest"
       >
         <WhatsAppButton topic="a safari question" location="faq-hero" />
       </PageHero>

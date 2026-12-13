@@ -26,7 +26,7 @@ export function PageHero({
           fill
           priority
           sizes="(max-width: 768px) 250vw, 100vw"
-          className="object-cover object-bottom"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-r from-canopy-deep/90 via-canopy-deep/75 to-canopy-deep/45 max-md:to-canopy-deep/70" />
       </div>

@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
  */
 const tones = {
   /** dark text on top */
-  light: { tint: "bg-straw/60", edge: "from-straw" },
+  light: { tint: "bg-straw/72", edge: "from-straw" },
   /** light text on top */
-  dark: { tint: "bg-canopy-deep/58", edge: "from-canopy-deep" },
+  dark: { tint: "bg-canopy-deep/68", edge: "from-canopy-deep" },
 };
 
 /**
@@ -36,7 +36,7 @@ export function SectionBackground({
           fill
           priority={priority}
           sizes="(max-aspect-ratio: 1/1) 150vh, 100vw"
-          className="object-cover object-bottom"
+          className="object-cover"
         />
       </div>
       <div className={cn("absolute inset-0", t.tint)} />

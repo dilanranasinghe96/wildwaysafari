@@ -13,7 +13,7 @@ interface PageMeta {
 /** Title under 60 characters and description under 155: keep it that way when editing. */
 export function pageMetadata({ title, description, path }: PageMeta): Metadata {
   const url = absoluteUrl(path);
-  const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }];
+  const images = [{ url: "/og/default-og.jpg", width: 1200, height: 630, alt: site.name }];
   return {
     title: { absolute: title },
     description,
@@ -31,7 +31,7 @@ export function pageMetadata({ title, description, path }: PageMeta): Metadata {
       locale: "en_US",
       images,
     },
-    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title, description, images: ["/og/default-og.jpg"] },
   };
 }
 

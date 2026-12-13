@@ -15,7 +15,7 @@ export function Gallery() {
     <section id="gallery" className="relative isolate py-16 sm:py-24">
       <SectionBackground name="night" tone="dark" />
       <Container>
-        <SectionHeading dark title="From the tracks" intro="Tap any picture to see it larger." />
+        <SectionHeading dark title="Elephant country in pictures" intro="Tap any picture to see it larger." />
         <ul className="mt-10 columns-2 gap-3 sm:gap-4 lg:columns-3">
           {gallery.map((item, i) => (
             <li key={item.src} className="mb-3 break-inside-avoid sm:mb-4">

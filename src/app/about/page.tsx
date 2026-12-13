@@ -50,7 +50,7 @@ export default function AboutPage() {
         <Reveal delay={0.1}>
           <Image
             src="/images/jeep/jeep-guests.jpg"
-            alt="TODO: the WildWay team with their safari jeep"
+            alt="Safari jeep on a jungle track"
             width={900}
             height={1200}
             sizes="(min-width: 768px) 50vw, 100vw"

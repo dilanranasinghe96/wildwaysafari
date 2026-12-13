@@ -14,7 +14,7 @@ export const parks: Park[] = [
     summary:
       "An ancient reservoir ringed by grassland. When the water drops, wild elephant herds often come to graze along the shore.",
     image: "/images/parks/minneriya.jpg",
-    imageAlt: "TODO: real photo of elephants beside Minneriya tank",
+    imageAlt: "Wild Asian elephants in Sri Lanka",
     bestMonths: [6, 7, 8, 9],
     seasonNote: "Usually best in the dry months (verify)",
   },
@@ -27,7 +27,7 @@ export const parks: Park[] = [
     summary:
       "A reservoir park north of Minneriya with open banks and scrub forest. A good choice when the herds have moved this way.",
     image: "/images/parks/kaudulla.jpg",
-    imageAlt: "TODO: real photo of a jeep near Kaudulla tank",
+    imageAlt: "Elephants near water in Sri Lanka",
     bestMonths: [9, 10, 11, 12],
     seasonNote: "Often favoured late in the year (verify)",
   },
@@ -40,7 +40,7 @@ export const parks: Park[] = [
     summary:
       "Part of the Hurulu forest reserve, with scrub, grass clearings and elephant trails. Handy when you are short on time.",
     image: "/images/parks/hurulu.jpg",
-    imageAlt: "TODO: real photo of an elephant in Hurulu Eco Park scrub",
+    imageAlt: "Elephants among forest vegetation in Sri Lanka",
     bestMonths: [11, 12, 1, 2, 3, 4],
     seasonNote: "Often favoured in the wetter months (verify)",
   },

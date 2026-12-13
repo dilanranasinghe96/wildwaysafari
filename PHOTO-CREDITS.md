@@ -1,0 +1,23 @@
+# Photo sources
+
+- backgrounds/hero.jpg: https://www.pexels.com/photo/31900999/
+- backgrounds/dusk.jpg: https://www.pexels.com/photo/30725280/
+- backgrounds/morning.jpg: https://www.pexels.com/photo/19287633/
+- backgrounds/lake.jpg: https://www.pexels.com/photo/14737001/
+- backgrounds/savanna.jpg: https://www.pexels.com/photo/32964276/
+- backgrounds/sigiriya.jpg: https://www.pexels.com/photo/34128249/
+- backgrounds/forest.jpg: https://www.pexels.com/photo/26597024/
+- backgrounds/night.jpg: https://www.pexels.com/photo/10913652/
+- backgrounds/sunset-jeep.jpg: https://www.pexels.com/photo/30725280/
+- parks/minneriya.jpg: https://www.pexels.com/photo/4403957/
+- parks/kaudulla.jpg: https://www.pexels.com/photo/26836166/
+- parks/hurulu.jpg: https://www.pexels.com/photo/32964277/
+- elephants/herd.jpg: https://unsplash.com/photos/1GJKxIkSR0E
+- elephants/tusker.jpg: https://unsplash.com/photos/MW_VejDyIlo
+- jeep/jeep-guests.jpg: https://www.pexels.com/photo/37526059/
+- gallery/calf.jpg: https://unsplash.com/photos/5rew1tUeqbk
+- gallery/lake-sunset.jpg: https://www.pexels.com/photo/30725280/
+- gallery/birds.jpg: https://unsplash.com/photos/YZgdhCfazbs
+- gallery/track.jpg: https://unsplash.com/photos/v2zEiziFb44
+- gallery/sigiriya.jpg: https://unsplash.com/photos/smUAKwMT8XA
+- og/default-og.jpg: https://www.pexels.com/photo/31900999/

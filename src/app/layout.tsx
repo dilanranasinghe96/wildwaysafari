@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   formatDetection: { telephone: false },
+    verification: { google: "DIaGrvWe8PrAVyvaRTms3Lje4e_f--oTOaUirs6XBo0" },
 };
 
 export const viewport: Viewport = { themeColor: "#0e2a24" };
